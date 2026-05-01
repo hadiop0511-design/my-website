@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obsidian Noir - Luxury Perfumes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: #0a0a0a;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: rgba(20, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            color: #ff4444;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 68, 68, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 300;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: #ff4444;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff4444;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cart-btn {
+            background: rgba(255, 68, 68, 0.2);
+            border: 1px solid rgba(255, 68, 68, 0.5);
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            color: #ff4444;
+            cursor: pointer;
+            font-weight: 300;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .cart-btn:hover {
+            background: rgba(255, 68, 68, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, 
+                rgba(20, 0, 0, 0.9) 0%, 
+                rgba(10, 0, 0, 0.95) 50%,
+                rgba(30, 0, 0, 0.9) 100%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%230a0a0a" width="1200" height="800"/><circle fill="%23ff4444" opacity="0.1" cx="300" cy="200" r="150"/><circle fill="%23330000" opacity="0.3" cx="900" cy="400" r="200"/><rect fill="%23cc0000" opacity="0.05" x="100" y="500" width="300" height="200"/><path fill="%23990000" opacity="0.1" d="M600 100 Q800 300 1000 150 Q1200 0 1100 250"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            margin-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(255, 68, 68, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(51, 0, 0, 0.3) 0%, transparent 50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 30px rgba(255, 68, 68, 0.5);
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            font-weight: 300;
+            animation: fadeInUp 1.2s ease 0.3s both;
+        }
+
+        .cta-btn {
+            background: linear-gradient(45deg, #ff4444, #cc0000);
+            color: white;
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 10px 30px rgba(255, 68, 68, 0.4);
+            text-transform: uppercase;
+            animation: fadeInUp 1.2s ease 0.6s both;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 68, 68, 0.6);
+        }
+
+        /* Collections Section */
+        .collections {
+            padding: 8rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 4rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #ff4444;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 2px;
+            background: #ff4444;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .collection-card {
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid rgba(255, 68, 68, 0.2);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .collection-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff4444, #cc0000, #ff4444);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .collection-card:hover {
+            transform: translateY(-15px);
+            border-color: rgba(255, 68, 68, 0.5);
+            box-shadow: 0 30px 60px rgba(255, 68, 68, 0.2);
+        }
+
+        .collection-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .collection-image {
+            height: 300px;
+            background: linear-gradient(45deg, #330000, #660000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .collection-image::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 68, 68, 0.1) 0%, transparent 70%);
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 0.4s;
+        }
+
+        .collection-card:hover .collection-image::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .collection-content {
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .collection-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #ff4444;
+            font-weight: 300;
+        }
+
+        .collection-content p {
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .price-range {
+            font-size: 1.3rem;
+            color: #ff6666;
+            font-weight: 400;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 8rem 2rem;
+            background: rgba(15, 15, 15, 0.5);
+        }
+
+        .featured-products {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .product-card {
+            background: rgba(25, 25, 25, 0.9);
+            border: 1px solid rgba(255, 68, 68, 0.15);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 68, 68, 0.4);
+            box-shadow: 0 20px 40px rgba(255, 68, 68, 0.15);
+        }
+
+        .product-image {
+            height: 350px;
+            background: linear-gradient(135deg, #440000, #220000);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .product-image .icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-name {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-size: 1rem;
+            color: #ff4444;
+        }
+
+        .product-info {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .product-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: #e0e0e0;
+            font-weight: 300;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            color: #ff4444;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-size {
+            opacity: 0.7;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: linear-gradient(45deg, #ff4444, #cc0000);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: linear-gradient(45deg, #cc0000, #990000);
+            transform: scale(1.02);
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            border-top: 1px solid rgba(255, 68, 68, 0.2);
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: #ff4444;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            font-size: 1.3rem;
+        }
+
+        .footer-section a {
+            color: #999;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #ff4444;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .collection-grid, .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">Obsidian Noir</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#collections">Collections</a></li>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="cart-btn">🛒 Cart (0)</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Obsidian Noir</h1>
+            <p>Luxury perfumes crafted for the bold and sophisticated</p>
+            <button class="cta-btn" onclick="scrollToShop()">Discover Collection</button>
+        </div>
+    </section>
+
+    <!-- Collections Section -->
+    <section class="collections" id="collections">
+        <h2 class="section-title reveal">Our Collections</h2>
+        <div class="collection-grid">
+            <div class="collection-card reveal">
+                <div class="collection-image">👑</div>
+                <div class="collection-content">
+                    <h3>Royal Oud</h3>
+                    <p>Rich oud wood, saffron & amber. For the modern monarch</p>
+                    <span class="price-range">$189 - $299</span>
+                </div>
+            </div>
+            <div class="collection-card reveal">
+                <div class="collection-image">🌹</div>
+                <div class="collection-content">
+                    <h3>Velvet Rose</h3>
+                    <p>Damask rose, blackcurrant & patchouli. Timeless elegance</p>
+                    <span class="price-range">$169 - $259</span>
+                </div>
+            </div>
+            <div class="collection-card reveal">
+                <div class="collection-image">🔥</div>
+                <div class="collection-content">
+                    <h3>Inferno Spice</h3>
+                    <p>Smoked chili, leather & incense. Bold and dangerous</p>
+                    <span class="price-range">$179 - $279</span>
+                </div>
+            </div>
+            <div class="collection-card reveal">
+                <div class="collection-image">💎</div>
+                <div class="collection-content">
+                    <h3>Diamond Dust</h3>
+                    <p>Cold vetiver, white musk & crystal mint. Pure luxury</p>
+                    <span class="price-range">$199 - $319</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="products" id="shop">
+        <div class="featured-products">
+            <h2 class="section-title reveal">Featured Perfumes</h2>
+            <div class="product-grid">
+                <div class="product-card reveal">
+                    <div class="product-image">
+                        <div class="icon">👑</div>
+                        <div class="product-name">Royal Oud 100ml</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Royal Oud EDP</div>
+                        <div class="product-price">$289</div>
+                        <div class="product-size">100ml • 8-10 hours longevity</div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card reveal">
+                    <div class="product-image">
+                        <div class="icon">🌹</div>
+                        <div class="product-name">Velvet Rose 75ml</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Velvet Rose EDP</div>
+                        <div class="product-price">$249</div>
+                        <div class="product-size">75ml • Floral Oriental</div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card reveal">
+                    <div class="product-image">
+                        <div class="icon">🔥</div>
+                        <div class="product-name">Inferno Spice 50ml</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Inferno Spice EDP</div>
+                        <div class="product-price">$199</div>
+                        <div class="product-size">50ml • Spicy Leather</div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card reveal">
+                    <div class="product-image">
+                        <div class="icon">💎</div>
+                        <div class="product-name">Diamond Dust 100ml</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Diamond Dust EDP</div>
+                        <div class="product-price">$319</div>
+                        <div class="product-size">100ml • Fresh Woody</div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Collections</h3>
+                <a href="#">Royal Oud</a>
+                <a href="#">Velvet Rose</a>
+                <a href="#">Inferno Spice</a>
+                <a href="#">Diamond Dust</a>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <a href="#">Free Shipping</a>
+                <a href="#">Gift Wrapping</a>
+                <a href="#">Perfume Advisor</a>
+                <a href="#">Returns</a>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <a href="#">About Us</a>
+                <a href="#">Perfumers</a>
+                <a href="#">Press</a>
+                <a href="#">Careers</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <a href="#">info@obsidiannoir.com</a>
+                <a href="#">+1 (555) PERFUME</a>
+                <a href="#">Store Locator</a>
+            </div>
+        </div>
+        <div style="border-top: 1px solid rgba(255,68,68,0.2); padding-top: 2rem; margin-top: 2rem;">
+            <p>&copy; 2024 Obsidian Noir. Crafted for the extraordinary. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll to shop
+        function scrollToShop() {
+            document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Add to cart functionality
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                this.innerHTML = 'Added! ✨';
+                this.style.background = 'linear-gradient(45deg, #4ecdc4, #44b3a1)';
+                setTimeout(() => {
+                    this.innerHTML = 'Add to Cart';
+                    this.style.background = '';
+                }, 2000);
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(20, 0, 0, 0.98)';
+            } else {
+                header.style.background = 'rgba(20, 0, 0, 0.95)';
+            }
+        });
+
+        // Scroll reveal animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            const speed = scrolled * 0.5;
+            hero.style.transform = `translateY(${speed}px)`;
+        });
+    </script>
+</body>
+</html>
